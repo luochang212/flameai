@@ -15,7 +15,7 @@ class AdaptiveLearningRate:
         self.learning_rate = learning_rate
         self.decay_rate = decay_rate
         self.patience = patience
-        self.best_score = float('inf')
+        self.best_score = -float('inf')
         self.wait_count = 0
 
     def callback(self, env):
@@ -40,8 +40,7 @@ class AdaptiveLearningRate:
                 )
             self.wait_count = 0  # Reset wait_count
 
-        # Update the learning rate
-        env.model.params['learning_rate'] = self.learning_rate
+            env.model.reset_parameter({'learning_rate': self.learning_rate})
 
 
 def gen_threshold(y_true, y_pred, metric, n_trials: int) -> float:
