@@ -45,8 +45,13 @@ def set_logger(name: str, level: int = logging.WARNING):
     logger = logging.getLogger(name)
     logger.setLevel(logging.DEBUG)
 
-    # Create stream_handler and set level
+    for handler in logger.handlers:
+        if handler.name == "flameai":
+            handler.setLevel(level)
+            return logger
+
     stream_handler = logging.StreamHandler()
+    stream_handler.set_name("flameai")
     stream_handler.setLevel(level)
 
     # Create formatter

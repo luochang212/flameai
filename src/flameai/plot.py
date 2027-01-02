@@ -34,7 +34,7 @@ def confusion_matrix(y_true, y_label) -> None:
     :param y_true: An array of true binary labels.
     :param y_label: An array of labels predicted by the model.
     """
-    cm = sklearn.metrics.confusion_matrix(y_true=y_true, y_pred=y_label)
+    cm = sklearn.metrics.confusion_matrix(y_true=y_true, y_pred=y_label, labels=[0, 1])
     cm_matrix = pd.DataFrame(data=cm,
                              columns=['Predict Negative:0', 'Predict Positive:1'],
                              index=['Actual Negative:0', 'Actual Positive:1'])

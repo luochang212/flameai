@@ -26,3 +26,12 @@ def test_data_loader():
     dt.data = lst2
     assert [e for e in dt] == lst2
     assert dt.data == lst2
+
+
+def test_string_dtype_and_single_class():
+    import pytest
+    data = pd.DataFrame({'s': pd.Series(['b', 'a'], dtype='string')})
+    assert label_encoder(data)['s'].tolist() == [1, 0]
+    for labels in ([], [0, 0], [1, 1]):
+        with pytest.raises(ValueError, match='both positive and negative'):
+            gen_scale_pos_weight(labels)

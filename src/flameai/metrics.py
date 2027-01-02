@@ -68,6 +68,8 @@ def eval_binary(
     """
 
     # Metrics that can be directly calculated using y_pred
+    if len(set(y_true)) < 2:
+        raise ValueError("ROC AUC requires both positive and negative samples")
     auc = sklearn.metrics.roc_auc_score(y_true=y_true, y_score=y_pred)
     log_loss = sklearn.metrics.log_loss(y_true=y_true, y_pred=y_pred)
 
@@ -82,7 +84,7 @@ def eval_binary(
     precision = sklearn.metrics.precision_score(y_true=y_true, y_pred=y_label)
     recall = sklearn.metrics.recall_score(y_true=y_true, y_pred=y_label)
     f1 = sklearn.metrics.f1_score(y_true=y_true, y_pred=y_label)
-    cm = sklearn.metrics.confusion_matrix(y_true=y_true, y_pred=y_label)
+    cm = sklearn.metrics.confusion_matrix(y_true=y_true, y_pred=y_label, labels=[0, 1])
     tn, fp, fn, tp = cm.ravel()
 
     if verbose > 0:

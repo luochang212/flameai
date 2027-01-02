@@ -7,7 +7,7 @@ def label_encoder(df: pd.DataFrame) -> pd.DataFrame:
     """
     Encode categorical features (String) into integers (int).
     """
-    cat_feats = [col for col in df.columns if df[col].dtypes == np.dtype('object')]
+    cat_feats = [col for col in df.columns if pd.api.types.is_string_dtype(df[col].dtype)]
     for col in cat_feats:
         df[col] = LabelEncoder().fit_transform(df[col])
     return df
@@ -19,7 +19,9 @@ def gen_scale_pos_weight(y_train) -> float:
     It's particularly useful when dealing with skewed datasets.
     """
     total_positive_samples = sum(y_train)
-    total_negative_samples = len(y_train) - sum(y_train)
+    total_negative_samples = len(y_train) - total_positive_samples
+    if not total_positive_samples or not total_negative_samples:
+        raise ValueError("Class weighting requires both positive and negative samples")
     scale_pos_weight = total_negative_samples / total_positive_samples
     return scale_pos_weight
 

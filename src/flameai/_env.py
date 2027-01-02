@@ -15,7 +15,7 @@ def check_python_env() -> int:
     Return the exit code of the command: 0 if Python is found, 1 if not.
     """
     try:
-        return subprocess.run(['python', '--version'], check=True, capture_output=True).returncode
+        return subprocess.run(['python', '--version'], capture_output=True).returncode
     except FileNotFoundError:
         return 1
 
@@ -26,7 +26,7 @@ def check_hive_env() -> int:
     Return the exit code of the command: 0 if Hive is found, 1 if not.
     """
     try:
-        return subprocess.run(['hive', '--version'], check=True, capture_output=True).returncode
+        return subprocess.run(['hive', '--version'], capture_output=True).returncode
     except FileNotFoundError:
         return 1
 

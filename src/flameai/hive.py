@@ -44,7 +44,7 @@ def hive_cli(file_name: str, opt: bool, print: bool) -> None:
         logger.info(f'Run `{command}`')
 
         try:
-            res = subprocess.run(command, shell=True, text=True)
+            res = subprocess.run(command, shell=True, text=True, stderr=subprocess.PIPE)
             if res.returncode != 0:
                 logger.warning('Failed to execute query.')
                 logger.error(f'Error: {res.stderr}')
